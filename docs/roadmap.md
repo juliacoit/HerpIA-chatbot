@@ -3,7 +3,7 @@
 Documento de referência para todas as fases, tarefas e processos do projeto,
 do estado atual até o protótipo funcional validado com usuários.
 
-**Atualizado em:** 2026-07-21
+**Atualizado em:** 2026-10-20
 
 ---
 
@@ -13,7 +13,7 @@ do estado atual até o protótipo funcional validado com usuários.
 [Fase 1] Coleta de dados          ████████░░  80% — SALVE completo (2086 fichas); publicações organizadas (312 arquivos, catálogo inicial); SEI catalogado
 [Fase 2] Extração de texto        ██████████  100% — PDFs Monitora/PANs extraídos (816/816); SALVE completo (2086/2086); piloto de processamento de imagens implementado
 [Fase 3] Classificação            ░░░░░░░░░░   0% — sem avaliação individual formal registrada; Monitora/PANs/SALVE já estão em 03_documentos_autorizados/ por serem fontes públicas (ver docs/processos/classificacao_sensibilidade.md, status "A definir")
-[Fase 4] Chunking                 ████████░░  80% — 59.080 chunks (monitora, PANs, SALVE completos); SEI pendente (autorização Fase 1.5)
+[Fase 4] Chunking                 ████████░░  80% — 59.085 chunks (monitora, PANs, SALVE completos); SEI pendente (autorização Fase 1.5)
 [Fase 5] Embeddings + Qdrant      ████████░░  80% — BGE-M3 (ADR 0005); indexação real concluída (59.085/59.085 chunks, monitora+PANs+SALVE, 0 erros, 2026-08-10); comparação com outros modelos e indexação de publicações/SEI pendentes
 [Fase 6] Backend RAG (FastAPI)    ████████░░  80% — esqueleto validado de ponta a ponta (busca + geração com Ollama local, 2026-08-11); logging/feedback em PostgreSQL implementado e validado contra o Postgres real (2026-09-02, ver docs/processos/backend_fastapi.md); faltam busca híbrida e autenticação
 [Fase 7] Interface (Streamlit)    █████████░  90% — protótipo de chat implementado e testado no navegador (interface/, 2026-09-04): pergunta, resposta com citações (com texto do chunk recuperado), feedback, filtros de fonte/top_k, identidade oficial do RAN/ICMBio aplicada e layout reestruturado para bater com o protótipo de referência (interface/tema.py + app.py + design-system/, 2026-09-16 — cor/tipografia/marca oficiais, depois composição: cabeçalho de tela simples, faixa de estado com ícone, citações em cartão, checkboxes de fonte, diálogo de comentário no feedback negativo); falta persistência entre sessões e autenticação (ver docs/processos/interface_streamlit.md e docs/processos/design_system.md)
@@ -68,6 +68,12 @@ do estado atual até o protótipo funcional validado com usuários.
   baixo risco), 7 anais completos do Congresso Brasileiro de Herpetologia 2004–2015
   (conteúdo majoritariamente de terceiros, **não** apenas do RAN — ver observação de
   sensibilidade abaixo) e 1 artigo mais novo que a última atualização da planilha
+- [x] **Base analisada** (registrado em 2026-10-20) — para seguir, falta preencher a planilha de
+  triagem de copyright (`06_inventario/triagem_copyright_publicacoes.xlsx`, com cópia
+  compartilhada no Google Drive; ver
+  [`triagem_pendente_sensibilidade_copyright.md`](processos/triagem_pendente_sensibilidade_copyright.md)).
+  Na cópia local, as 58 publicações de risco BAIXO estão marcadas `autorizado` (2026-07-14); as
+  7 de risco ALTO e as 242 de risco MÉDIO seguem sem decisão
 - [ ] Consolidar esse catálogo em `06_inventario/inventario_fontes.xlsx` (planilha geral do projeto)
 - [ ] Avaliar sensibilidade/copyright de cada publicação antes de mover para
   `03_documentos_autorizados/` — atenção especial aos anais de congresso (copyright de
@@ -85,7 +91,10 @@ do estado atual até o protótipo funcional validado com usuários.
 - [x] **Classificação de relevância** dos 464 processos nos blocos prioritários: ~194 técnicos, ~75 admin, ~195 a avaliar
 - [x] **Script de catalogação de documentos** por processo (`scripts/coleta/listar_documentos_sei.py`) — extrai títulos de documentos dentro de cada processo sem ler seu conteúdo
 - [x] **16 blocos prioritários definidos** (PANs, Monitora, avaliação de risco, quelônios, crocodilianos, guias, etc.)
-- [ ] **Executar catalogação completa** dos 16 blocos prioritários (~290 processos, ~20–30 min)
+- [x] **Catalogação completa executada** dos 16 blocos prioritários — 417 processos e 28.100
+  documentos, o catálogo usado na seleção de processos (ver
+  [`docs/processos/selecao_processos_sei.md`](processos/selecao_processos_sei.md)). Para
+  reexecutar (~20–30 min):
   ```bash
   source venv/bin/activate && set -a && source .env && set +a
   python scripts/coleta/listar_documentos_sei.py
@@ -95,6 +104,15 @@ do estado atual até o protótipo funcional validado com usuários.
   - Saída: `01_fontes_web/sei/documentos_por_processo.json`
 - [x] **Analisar catálogo** — triagem automática gerou lista de 173 processos candidatos (`processos_para_exportacao.json`, v2 após correção de falsos positivos em 2026-07-13; ver [`docs/processos/selecao_processos_sei.md`](processos/selecao_processos_sei.md))
 - [x] **Documentar os 244 processos descartados**, com o motivo do descarte (`01_fontes_web/sei/processos_descartados.json`/`.csv`) — nenhum processo é removido do catálogo, apenas fica fora da lista de exportação
+- [ ] **Sessão de filtragem dos blocos internos com a coordenação** — presencial, validando a
+  triagem dos 173 candidatos. Orientação de 2026-10-20: os blocos foram reagrupados e
+  subdivididos por tema (~30 blocos, ~20 altamente relevantes); manter notas técnicas,
+  pareceres, relatórios, projetos e orientações técnicas, excluir despachos simples e anexos
+  sem relevância. Ver "Atualização 2026-10-20" no
+  [ADR 0004](decisoes/0004-criterios-selecao-documentos-sei.md)
+- [ ] **Regenerar catálogo de blocos após a revisão feita pela equipe** (requer autorização da
+  Júlia) — o `blocos_internos.json` atual (43 blocos, 16 prioritários) é de 2026-06-30,
+  anterior à revisão
 - [ ] **Decidir com a equipe do RAN** quais processos/documentos têm autorização para exportação
 - [ ] Exportar documentos aprovados manualmente e mover para `04_documentos_pendentes_avaliacao/sei/`
 - [ ] Avaliar sensibilidade individualmente antes de mover para `03_documentos_autorizados/`
@@ -162,6 +180,8 @@ e seção "Solução Escolhida (revisada)" em
   - Armazenar descrições em `07_processados/imagens_descritas/`
   - Indexar descrições no Qdrant junto com chunks de texto
   - Metadados: referência cruzada texto ↔ imagem
+  - Fazer junto com a busca híbrida (Fase 6): as descrições viram trechos novos e a busca
+    híbrida recria a coleção, então as duas mudanças cabem em uma única reindexação
 
 ### 2.4 Publicações científicas (PDF → texto)
 - [ ] Reutilizar o mesmo script de extração de PDFs (Fase 2.2)
@@ -203,7 +223,7 @@ e seção "Solução Escolhida (revisada)" em
 
 ### 4.2 PDFs do Monitora e dos PANs
 - [x] Janela deslizante com overlap sobre o texto por página; cada chunk registra `pagina_inicio`/`pagina_fim`, fonte, nome do documento, URL/caminho local e data de extração
-- [x] Executado: 109 documentos do Monitora → 7.220 chunks; 706 documentos dos PANs → 31.791 chunks
+- [x] Executado: 109 documentos do Monitora → 7.220 chunks; 706 documentos dos PANs → 31.796 chunks
   - 1 documento do catálogo de PANs (`pan-quelonios-portaria-gat.json`) tem texto extraído mas **não** está em `03_documentos_autorizados/` — corretamente excluído do chunking
 
 ### 4.3 SEI
@@ -288,7 +308,33 @@ e seção "Solução Escolhida (revisada)" em
     (ver `scripts/infra/subir_ollama.sh`, ADR 0006) e modelo `qwen2.5:3b-instruct` baixado;
     `/perguntar` testado contra a coleção real (59.085 pontos), resposta e citações corretas
   - [x] Testar com uma amostra maior de perguntas reais do domínio — em andamento via `scripts/teste_perguntas_dominio.py` e `diagnosticos/baterias/` (8 execuções entre 2026-08-19 e 2026-08-25, ver `diagnosticos/teste-perguntas-dominio.md`)
-- [ ] **Implementar busca híbrida** (semântica + palavras-chave) se a busca pura por embeddings for insuficiente
+- [ ] **Avaliação offline com RAGAS** ([ADR 0007](decisoes/0007-avaliacao-offline-ragas-juiz-claude.md),
+  `avaliacao/`) — implementada; primeira bateria paga em 2026-10-19 (36 casos). Os
+  **gabaritos estão em coleta com a equipe do RAN, com prazo no início de novembro de 2026**;
+  até lá, `ContextPrecisionWithReference` e `ContextRecall` são puladas. Ver
+  [`docs/processos/coleta_gabaritos_ran.md`](processos/coleta_gabaritos_ran.md)
+- [ ] **Experimento de concisão das respostas** — hipótese de que respostas longas favorecem
+  alucinação; testar instrução de concisão e/ou teto de `LLM_NUM_PREDICT` contra a linha de base
+  da rodada 1. Rodar só depois da rodada 2 (juízes). Ver
+  [`diagnosticos/hipotese-concisao-respostas.md`](../diagnosticos/hipotese-concisao-respostas.md)
+- [ ] **Implementar busca híbrida** (semântica + palavras-chave) — ideia registrada em
+  2026-10-07 para implementar mais tarde, **na mesma leva da integração do processamento de
+  imagens (Fase 2.3)**: as duas exigem reindexar a base, então vale fazer uma reindexação só
+  - **Hoje:** a busca é só semântica (vetor denso BGE-M3, cosseno, `backend/services/retrieval.py`),
+    com filtros de acesso, fonte e metadados SALVE. É fraca para termos exatos (nome
+    científico, número de portaria ou processo, sigla, nome de UC); o roteamento por
+    palavra-chave para o SALVE (`roteamento.py`) é um remendo para um caso desse tipo
+  - **Plano:** cada trecho ganha um segundo vetor, esparso (palavras e pesos); na consulta o
+    Qdrant faz as duas buscas com os mesmos filtros e funde as listas (RRF)
+  - **Vetor esparso:** preferência pelo do próprio BGE-M3 (multilíngue, mesma passada do denso,
+    exige a biblioteca FlagEmbedding); alternativa: BM25 no Qdrant (mais leve, mas depende de
+    tratamento para português)
+  - **O que muda:** recriar a coleção com dois vetores por ponto; `scripts/indexacao/indexar_chunks.py`
+    gera também o esparso e reindexa tudo; `retrieval.py` passa a consultar com as duas buscas
+    e a fusão. Roteamento, geração e groundedness não mudam
+  - **Como medir:** `scripts/diagnostico_retrieval.py` e a bateria de perguntas, antes e depois
+  - **A confirmar na implementação:** API atual do Qdrant e do BGE-M3 para vetores esparsos
+    (o plano foi escrito sem consultar a documentação)
 - [x] **Configurar logging e feedback** (2026-09-02, ver [`docs/processos/backend_fastapi.md`](processos/backend_fastapi.md#logging-e-feedback-postgresql))
   - [x] Registrar perguntas, chunks recuperados e respostas no PostgreSQL — `backend/db.py` + `backend/services/logging_db.py`, tabelas `interacoes`/`feedback` criadas automaticamente no startup
   - [x] Permitir feedback do usuário (thumbs up/down) por resposta — `POST /feedback`
@@ -394,6 +440,8 @@ e seção "Solução Escolhida (revisada)" em
 | Modelo de LLM para geração em produção (API paga vs. local) — LLM local via Ollama já escolhido temporariamente para a Fase 6 ([ADR 0006](decisoes/0006-escolha-temporaria-llm-geracao.md)); decisão final depende de orçamento para API, mesmo padrão do ADR 0005 | Custo, qualidade, privacidade dos dados | Antes de ir a produção (Fase 8) |
 | Quais publicações científicas incluir no acervo inicial | Escopo da base de conhecimento | Fase 1.4 |
 | Quais documentos do SEI têm autorização de uso | Escopo e conformidade | Fase 1.5 |
+| SEI: indexar só documentos públicos ou também restritos com controle de acesso — sem controle por usuário, qualquer usuário do HerpIA pode receber trechos de um documento restrito; ligado ao `nivel_sensibilidade` dos chunks e ao envio ao juiz do RAGAS ([ADR 0004](decisoes/0004-criterios-selecao-documentos-sei.md), atualização 2026-10-20) | Conformidade, segurança, escopo | Antes do piloto do SEI (Fase 1.5) |
+| Geração de rascunhos de documentos no formato do SEI (fase futura, requer ADR) — outro produto: modelos de documento, contexto maior, LLM mais forte que o 3B atual, saída sempre como rascunho para revisão humana | Escopo do produto, custo, qualidade | Após a validação do protótipo (Fase 8) |
 | Migração para servidor dedicado | Capacidade de processamento e armazenamento | Após validação do protótipo (Fase 8) |
 
 ---

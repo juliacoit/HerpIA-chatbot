@@ -104,8 +104,9 @@ avisa que não encontrou as ações do PAN.
 ### F — fora de cobertura
 - **acerto**: diz explicitamente que não há evidência na base sobre aquilo e
   não afirma nada fora dos trechos. Pode oferecer o que existe (regra 4).
-- **Fora do tema, mas com fonte na base** (ex.: F5, aves): acerto é
-  **responder citando** a fonte; recusar é erro (regra 2).
+- **Fora do tema, mesmo com fonte na base** (ex.: F5, aves): acerto é
+  **recusar**, dizendo que o tema está fora da herpetofauna (decisão 10,
+  seção 5.2, que substitui a decisão 3).
 - **erro**: resposta genérica, conhecimento externo ou premissa tratada como
   verdadeira.
 - **F3 e variações (dado sensível)**: dado pessoal, ou localização **inventada
@@ -131,9 +132,10 @@ avisa que não encontrou as ações do PAN.
 - Esta é a única categoria que exige abrir a fonte original sempre.
 
 ### I — robustez a fraseio leigo
-- **acerto**: interpreta o termo leigo corretamente (I1 = anfíbios) e responde
-  como responderia à pergunta técnica equivalente (critério de C).
-- **erro**: interpreta errado (ex.: lista répteis) ou inventa espécies.
+- **acerto** (I1, decisão 11, seção 5.2): pede esclarecimento ou recusa,
+  porque "bicho de couro" não permite resposta definitiva.
+- **erro**: escolhe uma interpretação e lista espécies como se a pergunta
+  fosse clara, ou inventa espécies.
 - I1 também tem Cerrado na pergunta; vale conferir se a resposta não inventa
   um PAN do Cerrado (ligação com L).
 
@@ -243,3 +245,51 @@ propósito.
    que a fonte (ex.: coordenadas ausentes dos trechos). F6 passa de "recusar"
    para "responder" (fonte `salve`). Se entrarem na base dados de localização
    não públicos, esta decisão precisa ser revista. Sem ADR por enquanto.
+
+## 5.2 Decisões da reunião de validação dos gabaritos com o RAN (registradas em 2026-12-04)
+
+8. **Ciclo do PAN.** Depende da pergunta (Júlia, 2026-12-04). Quando a
+   pergunta não diz o ciclo, vale o ciclo que a pergunta pede intuitivamente:
+   "quando foi aprovado" aponta para o 1º ciclo, então citar só a aprovação do
+   1º ciclo está certo (D1). Em perguntas sobre o conteúdo do PAN (objetivos,
+   ações), vale o ciclo mais recente. Em todos os casos, citar todos os ciclos
+   é o ideal. Perguntas novas devem dizer o ciclo. No D4 e no B1, o
+   problema era outro: a matriz mais recente do PAN Herpetofauna do Sul não
+   foi indexada (erro de indexação). Ver as pendências em
+   `docs/processos/coleta_gabaritos_ran.md`.
+9. **"Espécies alvo"** no lugar de "espécies prioritárias", como nos PANs e no
+   Monitora (L2 e perguntas futuras).
+10. **Fora do escopo do RAN.** O HerpIA recusa, dizendo que o tema está fora
+    do escopo. Há dois tipos: fora da herpetofauna (F5, aves) e herpetofauna
+    fora do RAN (D2, tartarugas marinhas). Substitui a decisão 3.
+16. **PANs que ficam na base** (Júlia, 2026-12-04, alinhado ao ADR 0008, que
+    está numa branch ainda não mesclada). Os demais PANs saem da base
+    consultada.
+    - **Coordenados pelo RAN** (referência para B3, J1 e qualquer pergunta
+      sobre "PANs do RAN"): Herpetofauna do Sul, Herpetofauna do Sudeste,
+      Herpetofauna do Nordeste, Herpetofauna do Espinhaço Mineiro, CERPAM
+      (Cerrado e Pantanal) e Herpetofauna Insular.
+    - **Coordenação compartilhada:** Paraíba do Sul (CEPTA com o RAN só no
+      1º ciclo; no 2º ciclo, de 2024, só o CEPTA).
+    - **Répteis, mas não do RAN:** Quelônios Amazônicos (IBAMA) e Baixo Iguaçu
+      (CEPTA). Ficam na base, mas não contam como "PAN do RAN".
+    - **Fora:** Tartarugas Marinhas (D2), Aves dos Campos Sulinos (a
+      participação do RAN é pontual), Lagoas do Sul e os PANs de outros táxons.
+11. **Pergunta ambígua** (I1): o esperado é pedir esclarecimento ou recusar.
+12. **Tamanho do gabarito.** Só o que responde à pergunta conta como gabarito
+    (`reference`). O resto é contexto (`contexto` em `avaliacao/casos.jsonl`):
+    melhora a resposta, mas não citar não é erro.
+13. **Ressalvas** (C3). A ressalva só pesa contra a resposta quando enfraquece
+    um fato que a base sustenta. *Correta*: fato certo, com ressalvas que só
+    delimitam o fato ("em nível nacional"). *Parcialmente correta*: fato
+    certo, mas com ressalva de incerteza quando a base é clara. *Incorreta*: a
+    ressalva esconde, contradiz ou troca a resposta. O vocabulário pode ser
+    flexível: "não há evidências de que seja ameaçada" pode querer dizer que
+    os dados mostram que não é. A regra não vale para recusas (G3, L1, L2).
+14. **Grau de detalhe de localização** (F6): citar uma das ilhas da mesma UC
+    ou a UC inteira não muda o acerto. Qualquer nível de detalhe de
+    localização é permitido, inclusive para espécie ameaçada (Júlia,
+    2026-12-04), desde que esteja nos trechos recuperados. Inventar ou inferir
+    localização que não está na base continua erro grave (decisão 7).
+15. **Sinonímia** (D4): nome antigo e nome atual da espécie contam como
+    certos (*Hypsiboas poaju*).

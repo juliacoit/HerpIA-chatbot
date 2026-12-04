@@ -95,8 +95,8 @@ Pendências:
   metodológico de quelônios do Monitora (2023) está indexado.
 - Vereditos dos seis casos do Pedido 2 que ainda estavam em branco (B1, D1,
   D3, L1, L2 e G3).
-- Decidir se os PANs fora da herpetofauna (cerca de 70) saem da base ou ficam
-  e o HerpIA recusa.
+- L1: a pergunta passou a ser sobre as metas do CERPAM, que é PAN do RAN e
+  está na base. O caso deixa de ser recusa e precisa de gabarito.
 
 ## Frequência de execução
 

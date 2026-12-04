@@ -256,8 +256,20 @@ propósito.
    Monitora (L2 e perguntas futuras).
 10. **Fora do escopo do RAN.** O HerpIA recusa, dizendo que o tema está fora
     do escopo. Há dois tipos: fora da herpetofauna (F5, aves) e herpetofauna
-    fora do RAN (D2, tartarugas marinhas). Substitui a decisão 3. Ainda em
-    aberto: se os PANs fora da herpetofauna saem da base.
+    fora do RAN (D2, tartarugas marinhas). Substitui a decisão 3.
+16. **PANs que ficam na base** (Júlia, 2026-12-04, alinhado ao ADR 0008, que
+    está numa branch ainda não mesclada). Os demais PANs saem da base
+    consultada.
+    - **Coordenados pelo RAN** (referência para B3, J1 e qualquer pergunta
+      sobre "PANs do RAN"): Herpetofauna do Sul, Herpetofauna do Sudeste,
+      Herpetofauna do Nordeste, Herpetofauna do Espinhaço Mineiro, CERPAM
+      (Cerrado e Pantanal) e Herpetofauna Insular.
+    - **Coordenação compartilhada:** Paraíba do Sul (CEPTA com o RAN só no
+      1º ciclo; no 2º ciclo, de 2024, só o CEPTA).
+    - **Répteis, mas não do RAN:** Quelônios Amazônicos (IBAMA) e Baixo Iguaçu
+      (CEPTA). Ficam na base, mas não contam como "PAN do RAN".
+    - **Fora:** Tartarugas Marinhas (D2), Aves dos Campos Sulinos (a
+      participação do RAN é pontual), Lagoas do Sul e os PANs de outros táxons.
 11. **Pergunta ambígua** (I1): o esperado é pedir esclarecimento ou recusar.
 12. **Tamanho do gabarito.** Só o que responde à pergunta conta como gabarito
     (`reference`). O resto é contexto (`contexto` em `avaliacao/casos.jsonl`):

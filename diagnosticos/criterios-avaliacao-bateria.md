@@ -253,9 +253,10 @@ propósito.
    "quando foi aprovado" aponta para o 1º ciclo, então citar só a aprovação do
    1º ciclo está certo (D1). Em perguntas sobre o conteúdo do PAN (objetivos,
    ações), vale o ciclo mais recente. Em todos os casos, citar todos os ciclos
-   é o ideal. Perguntas novas devem dizer o ciclo. Ainda em aberto: como
-   avaliar ações tiradas da matriz do 1º ciclo (D4) e a menção a um 3º ciclo
-   no B1.
+   é o ideal. Perguntas novas devem dizer o ciclo. No D4 e no B1, o
+   problema era outro: a matriz mais recente do PAN Herpetofauna do Sul não
+   foi indexada (erro de indexação). Ver as pendências em
+   `docs/processos/coleta_gabaritos_ran.md`.
 9. **"Espécies alvo"** no lugar de "espécies prioritárias", como nos PANs e no
    Monitora (L2 e perguntas futuras).
 10. **Fora do escopo do RAN.** O HerpIA recusa, dizendo que o tema está fora

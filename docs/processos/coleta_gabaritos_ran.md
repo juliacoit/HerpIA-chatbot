@@ -95,6 +95,11 @@ Pendências:
   metodológico de quelônios do Monitora (2023) está indexado.
 - Vereditos dos seis casos do Pedido 2 que ainda estavam em branco (B1, D1,
   D3, L1, L2 e G3).
+- B1 e D4 (PAN Herpetofauna do Sul): a matriz de planejamento mais recente
+  não foi indexada, por erro de indexação (Júlia, 2026-12-04). Os gabaritos
+  atuais usam o que está na base: a matriz do 2º ciclo (B1) e a portaria de
+  2019 (D4). Depois de indexar a matriz mais recente, revisar os dois
+  gabaritos e rodar a avaliação de novo.
 - L1: a pergunta passou a ser sobre as metas do CERPAM, que é PAN do RAN e
   está na base. O caso deixa de ser recusa e precisa de gabarito.
 

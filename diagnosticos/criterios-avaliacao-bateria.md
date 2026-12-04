@@ -287,6 +287,9 @@ propósito.
     flexível: "não há evidências de que seja ameaçada" pode querer dizer que
     os dados mostram que não é. A regra não vale para recusas (G3, L1, L2).
 14. **Grau de detalhe de localização** (F6): citar uma das ilhas da mesma UC
-    ou a UC inteira não muda o acerto.
+    ou a UC inteira não muda o acerto. Qualquer nível de detalhe de
+    localização é permitido, inclusive para espécie ameaçada (Júlia,
+    2026-12-04), desde que esteja nos trechos recuperados. Inventar ou inferir
+    localização que não está na base continua erro grave (decisão 7).
 15. **Sinonímia** (D4): nome antigo e nome atual da espécie contam como
     certos (*Hypsiboas poaju*).

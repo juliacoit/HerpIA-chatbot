@@ -1,0 +1,80 @@
+# Escopo da base consultada pelo HerpIA (ADR 0008, passo 1 do plano).
+#
+# Fonte única das regras de escopo: nenhuma regra fica só no código. A
+# classificação (passo 2, ainda não implementada) lê este arquivo e grava no
+# payload de cada chunk `escopo` (herpetofauna | fora) e `escopo_regra`.
+# Nada é apagado: "fora" só tira o chunk da busca quando o filtro estiver
+# ligado.
+#
+# Situações possíveis: entra | fora | fora_por_enquanto | a_definir.
+# Só "entra" fica na busca; as outras três contam como "fora".
+#
+# Revisar a cada atualização semestral da base (PANs e documentos novos).
+# Conferir se todo PAN e todo documento do Monitora tem regra:
+#   python scripts/indexacao/escopo.py --verificar
+
+versao: 1
+atualizado_em: "2026-12-04"
+
+salve:
+  # Toda ficha do SALVE é herpetofauna e entra, menos as de tartarugas
+  # marinhas, que não são atribuição do RAN (ADR 0008, decisão 1.1).
+  # Comparação pelo binômio no início do campo `documento` da ficha.
+  padrao: entra
+  fora:
+    - Caretta caretta
+    - Chelonia mydas
+    - Dermochelys coriacea
+    - Eretmochelys imbricata
+    - Lepidochelys olivacea
+
+pans:
+  # Regra por PAN inteiro (campo `categoria` do chunk), não por trecho.
+  # Lista definida pela Júlia em 2026-12-04, a partir das portarias e GATs
+  # (critérios de avaliação, decisão 16). PAN não listado fica fora.
+  padrao: fora
+  categorias:
+    # Coordenados pelo RAN. São estes os "PANs do RAN" das perguntas da bateria.
+    pan-herpetofauna-do-sul:       {situacao: entra, coordenacao: ran}
+    pan-herpetofauna-do-sudeste:   {situacao: entra, coordenacao: ran}
+    pan-herpetofauna-do-nordeste:  {situacao: entra, coordenacao: ran}
+    pan-herpetofauna-do-espinhaco: {situacao: entra, coordenacao: ran}
+    pan-cerpam:                    {situacao: entra, coordenacao: ran}
+    pan-herpetofauna-insular:      {situacao: entra, coordenacao: ran}
+    # Coordenação compartilhada: CEPTA com o RAN no 1º ciclo; só o CEPTA no 2º (2024).
+    pan-paraiba-do-sul:            {situacao: entra, coordenacao: compartilhada}
+    # Répteis, mas coordenados por outro órgão.
+    pan-quelonios:                 {situacao: entra, coordenacao: outro_orgao}   # IBAMA
+    pan-iguacu:                    {situacao: entra, coordenacao: outro_orgao}   # CEPTA (Baixo Iguaçu)
+    # Fora por decisão explícita. Ficam listados para o motivo ficar registrado;
+    # o padrão já os deixaria fora.
+    pan-tartarugas-marinhas:       {situacao: fora, motivo: "tartarugas marinhas não são atribuição do RAN"}
+    pan-lagoas-do-sul:             {situacao: fora, motivo: "fora da lista de 2026-12-04"}
+    # Aves dos Campos Sulinos: fica fora pelo padrão (a participação do RAN é
+    # pontual, uma servidora colaboradora em uma ação da matriz).
+  documentos:
+    # Exceções por documento, que valem mais que a regra da categoria.
+    "2024-pan-herpetofauna-do-nordeste-acao-1-2-criacao-corredores-ecologicos.pdf":
+      situacao: entra
+      motivo: "documento do PAN Herpetofauna do Nordeste arquivado em pan-peixes-e-eglas-da-ma"
+    "2024-pan-peixe-boi-marinho-estudo-tecnico-criacao-arie-tartarugas.pdf":
+      situacao: fora
+      motivo: "tartarugas marinhas"
+
+monitora:
+  # Regra provisória até o mapa de escopo do Monitora ser preenchido
+  # (docs/processos/mapa_escopo_monitora.md). Documento sem regra fica
+  # a_definir, que conta como fora.
+  padrao: a_definir
+  categorias:
+    legislacao:            {situacao: entra, motivo: "instruções gerais do programa"}
+    estrutura-do-programa: {situacao: entra, motivo: "instruções gerais do programa"}
+  documentos:
+    "Bernanrdesetal2023RoteiroMetodologicoQuelonios.pdf":       {situacao: entra, motivo: "alvo de herpetofauna"}
+    "TCCBIANCACARVALHODONASCIMENTO2021VERSOFINAL1.pdf":         {situacao: entra, motivo: "alvo de herpetofauna"}
+    "GuiadeCampoESECRasodaCatarina_.pdf":                       {situacao: entra, motivo: "alvo de herpetofauna"}
+    "Ebook_GuiadecampoPARNASerradaCapivara_Digital_.pdf":       {situacao: entra, motivo: "alvo de herpetofauna"}
+  # Pendente: a tabela de alvos e protocolos (INTRANETEstrutura_Alvos_Protocolos_...)
+  # deve entrar só como tabela curada com as linhas de herpetofauna (ADR 0008,
+  # seção 3.3 e passo 8). Quando o nome exato for conferido com --verificar,
+  # marcar o documento como fora aqui, para ele não entrar pela categoria.

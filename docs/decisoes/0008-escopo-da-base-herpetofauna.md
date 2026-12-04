@@ -83,6 +83,23 @@ aprovação.
    - conteúdo do Monitora fora do escopo: o HerpIA cobre só os alvos de
      herpetofauna do programa.
 
+### 1.1 Lista de PANs (Júlia, 2026-12-04)
+
+Conferida nas portarias e nos GATs de cada PAN. Ficam na base:
+
+- **Coordenados pelo RAN:** Herpetofauna do Sul, do Sudeste, do Nordeste e
+  do Espinhaço Mineiro, CERPAM (Cerrado e Pantanal) e Herpetofauna Insular.
+  São estes os "PANs do RAN" das perguntas da bateria (B3, J1).
+- **Coordenação compartilhada:** Paraíba do Sul (CEPTA com o RAN no 1º
+  ciclo; só o CEPTA no 2º, de 2024).
+- **Répteis, coordenados por outro órgão:** Quelônios Amazônicos (IBAMA) e
+  Baixo Iguaçu (CEPTA).
+
+Todos os outros saem, incluindo o **PAN Lagoas do Sul**, que estava "a
+confirmar" na seção 3.2, e o PAN Aves dos Campos Sulinos, em que o RAN tem
+só uma colaboração pontual. A lista está em `config/escopo.yaml` (passo 1 da
+seção 6).
+
 ### 2. Mecanismo: filtrar, não apagar
 
 Mantido da proposta. Um campo novo de payload, `escopo`, com valor
@@ -335,7 +352,14 @@ Nenhum caso da sessão trata de tartarugas marinhas.
 
 Cada passo é um PR pequeno, com teste de aceite. Nenhum começa sem aprovação.
 
-1. **Arquivo de configuração do escopo.** `config/escopo.yaml` com as 5 fichas
+1. **Arquivo de configuração do escopo.** *Feito em 2026-12-04*
+   (`config/escopo.yaml` e `scripts/indexacao/escopo.py`). Falta rodar
+   `python scripts/indexacao/escopo.py --verificar` na máquina que tem
+   `07_processados/` e conferir a lista de PANs e documentos que caem no
+   padrão. Diferença em relação ao plano: em vez de uma linha por PAN e por
+   documento, o arquivo tem uma regra padrão por fonte (PAN não listado fica
+   fora; documento do Monitora não listado fica `a_definir`), e o
+   `--verificar` lista o que cai no padrão. Plano original: `config/escopo.yaml` com as 5 fichas
    de tartarugas marinhas, a situação de cada um dos 74 PANs e a de cada um
    dos 109 documentos do Monitora (os 32 sem classificação ficam
    `a_definir`). *Aceite:* o arquivo carrega; todo PAN e todo documento do

@@ -19,3 +19,4 @@ Cada arquivo nesta pasta documenta uma decisão técnica ou de processo relevant
 | [0005](0005-escolha-temporaria-modelo-embeddings.md) | Escolha temporária do modelo de embeddings para testes (BGE-M3) | Decisão parcial tomada |
 | [0006](0006-escolha-temporaria-llm-geracao.md) | Escolha temporária do LLM de geração (local, via Ollama) | Decisão parcial tomada |
 | [0007](0007-avaliacao-offline-ragas-juiz-claude.md) | Avaliação offline com RAGAS e juiz Claude via API da Anthropic | Aceita |
+| [0011](0011-rota-estruturada-para-contagens-e-listas-de-especies.md) | Rota estruturada para contagens e listas de espécies | Proposta |

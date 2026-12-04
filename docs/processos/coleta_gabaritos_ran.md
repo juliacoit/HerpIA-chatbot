@@ -1,7 +1,7 @@
 # Coleta de gabaritos da avaliação RAGAS com a equipe do RAN
 
-- **Status:** Em desenvolvimento (pedido enviado em 2026-10-19; retorno previsto para o início de novembro de 2026)
-- **Última atualização:** 2026-10-20
+- **Status:** Em desenvolvimento (pedido enviado em 2026-10-19; reunião de validação feita; 16 gabaritos gravados em 2026-12-04)
+- **Última atualização:** 2026-12-04
 - **Responsável(eis):** Julia Coite (organização); coordenação do RAN e pontos focais de cada base (conteúdo)
 
 ## Objetivo
@@ -71,6 +71,32 @@ casos de `casos.jsonl`.
    (campo `reference`). Nesse momento, revisar o teste
    `test_nenhum_gabarito_escrito_fora_do_ran` (ver
    [`avaliacao/README.md`](../../avaliacao/README.md)).
+
+## Resultado da reunião de validação
+
+Registrado em 2026-12-04. As decisões gerais estão em
+[`diagnosticos/criterios-avaliacao-bateria.md`](../../diagnosticos/criterios-avaliacao-bateria.md),
+seção 5.2. O documento compartilhado foi atualizado com elas.
+
+| Estado | Casos |
+|---|---|
+| Aprovado | A1, C1, C3, F6, H1, J1, L4, L5, A2 |
+| Aprovado com ajuste | A3 e B1 (pergunta reescrita), D3 (pergunta reescrita), C2, D1, D4, H2, B3 |
+| Pergunta substituída | B2, que virou B2a, B2b e B2c (gabaritos a escrever) |
+| Vira recusa | D2 (fora do escopo do RAN), F5 (fora da herpetofauna) |
+| Vira pedido de esclarecimento | I1 |
+
+Pendências:
+
+- C2: escolher entre a lista original e a lista conferida com o SALVE
+  (diferenças em *Lysapsus limellum*, *Rhinella scitula*, *Lepidobatrachus
+  asper*, *L. laevis*, *Scinax guapore* e *Osteocephalus taurinus*).
+- Escrever os gabaritos de B2a, B2b e B2c e confirmar que o roteiro
+  metodológico de quelônios do Monitora (2023) está indexado.
+- Vereditos dos seis casos do Pedido 2 que ainda estavam em branco (B1, D1,
+  D3, L1, L2 e G3).
+- Decidir se os PANs fora da herpetofauna (cerca de 70) saem da base ou ficam
+  e o HerpIA recusa.
 
 ## Frequência de execução
 

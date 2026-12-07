@@ -103,9 +103,10 @@ baixar nada.
    é apagado.
 4. **Extração.** Só dos arquivos novos ou alterados, escolhendo o extrator pela
    extensão: `extrair_texto_pdfs.py` para PDF (com OCR quando a página tiver
-   pouco texto) e o extrator de planilhas que a correção do PAN Sul vai criar
-   (`extrair_texto_planilhas.py`, branch `fix/indexar-matrizes-pans`) para
-   `.xlsx`. Formato sem extrator (`.docx`, `.zip`) e texto com baixa proporção
+   pouco texto) e `extrair_texto_planilhas.py` para `.xlsx` (escrito na
+   correção do PAN Sul, commit `a26719c` da branch `fix/indexar-matrizes-pans`,
+   que indexou em 2026-12-04 as 10 matrizes do ciclo mais recente dos 6 PANs
+   do RAN e o sumário do 3º ciclo do Nordeste). Formato sem extrator (`.docx`, `.zip`) e texto com baixa proporção
    de letras viram **falha explícita** no relatório, em vez de sumir.
 5. **Autorização (porta humana, ADR 0002).** O orquestrador nunca grava em
    `03_documentos_autorizados/` documento de PANs ou Monitora que não foi
@@ -125,10 +126,10 @@ baixar nada.
    chunks dos documentos que não mudaram saem iguais. O payload passa a levar
    o campo `ciclo` (hoje só aparece dentro de `caminho_local`).
 8. **Indexação.** `reindexar_alterados.py --fonte X` (PR 6): reencoda só texto
-   novo ou alterado, regrava payload e apaga órfãos. Antes de gravar, faz
-   cópia do Qdrant (snapshot da coleção, ou cópia do diretório no modo
-   embutido). Depois, `reindexar_alterados.py --conferir`; se divergir,
-   restaura a cópia e marca a execução como falha.
+   novo ou alterado, regrava payload e apaga órfãos. Antes de gravar, cria
+   um snapshot da coleção no Qdrant do Docker Compose. Depois,
+   `reindexar_alterados.py --conferir`; se divergir, restaura o snapshot e
+   marca a execução como falha.
 9. **Checagem de cobertura e relatório** (ver seção 3).
 
 Cada etapa só recebe o que a anterior concluiu, e uma falha num documento não
@@ -187,11 +188,13 @@ quiser.
   revisão semestral continua existindo, agora com o relatório como ponto de
   partida.
 
-### 6. Qdrant embutido e a trava do backend
+### 6. Qdrant
 
-Hoje o backend usa o Qdrant embutido (`07_processados/qdrant_local`) e segura a
-trava dele; a coleção em `localhost:6333` está vazia. Um processo agendado não
-pode gravar ali com o backend no ar. Ver decisão pendente 4.
+Desde 2026-12-07 o backend usa o Qdrant do Docker Compose, e
+`07_processados/qdrant_local` ficou só como backup (`QDRANT_LOCAL_PATH`
+comentado no `.env`). O atualizador grava no mesmo Qdrant com o site no ar,
+sem disputar a trava do modo embutido, e o backup antes de gravar é um
+snapshot da coleção.
 
 ### Ordem de implementação (cada passo num PR, com aprovação antes)
 
@@ -205,7 +208,8 @@ pode gravar ali com o backend no ar. Ver decisão pendente 4.
    `vigente` no payload e filtro `vigente` no retrieval.
 4. Serviço `atualizador` no Docker Compose e o systemd timer.
 
-Depende da correção do PAN Sul (extrator de planilhas) e do PR 6
+Depende da correção do PAN Sul (`extrair_texto_planilhas.py`, commit
+`a26719c`) e do PR 6
 (`config/escopo.yaml`, `reindexar_alterados.py`), que ainda não estão na main.
 
 ### Decisões pendentes (Júlia)
@@ -218,11 +222,6 @@ Depende da correção do PAN Sul (extrator de planilhas) e do PR 6
    documentos públicos de PAN ou categoria já autorizada quando a triagem não
    achar nada de prioridade alta? A segunda opção pede decisão do RAN.
 3. **Frequência:** semanal para PANs e Monitora e mensal para o SALVE está bom?
-4. **Qdrant:** (a) migrar o backend para o Qdrant do Docker Compose, já
-   previsto e recomendado na escala atual, e então o atualizador grava sem
-   parar o site (recomendado); ou (b) manter o modo embutido: o atualizador
-   indexa numa cópia de `qdrant_local` e, no fim, para o backend, troca o
-   diretório e sobe de novo (o site fica fora do ar por alguns segundos).
 
 ## Consequências
 

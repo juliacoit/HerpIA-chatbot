@@ -3,7 +3,8 @@
 `avaliacao/casos.jsonl` só guarda o que a bateria de domínio não tem: o
 gabarito (`reference`), a fonte esperada da recuperação (`fonte_esperada`),
 a decisão esperada do gate do SALVE (`rota_esperada`), uma falha já
-conhecida (`falha_conhecida`) e, opcionalmente, `top_k` e `fontes`. Ver
+conhecida (`falha_conhecida`), o contexto extra do gabarito (`contexto`) e,
+opcionalmente, `top_k` e `fontes`. Ver
 avaliacao/README.md e avaliacao/rota.py. A pergunta e a categoria vêm de
 `CASOS_TESTE` em scripts/teste_perguntas_dominio.py, para não haver duas
 cópias da bateria. Importar esse script não tem efeito colateral além de
@@ -24,7 +25,9 @@ ARQUIVO_CASOS = RAIZ / "avaliacao" / "casos.jsonl"
 REFERENCIA_PENDENTE = "PENDENTE_VALIDACAO_RAN"
 FONTES_VALIDAS = {"monitora", "pans", "salve"}
 ROTAS_VALIDAS = {"salve", "nenhuma"}
-CAMPOS_PERMITIDOS = {"id", "reference", "fonte_esperada", "rota_esperada", "falha_conhecida", "top_k", "fontes"}
+CAMPOS_PERMITIDOS = {
+    "id", "reference", "contexto", "fonte_esperada", "rota_esperada", "falha_conhecida", "top_k", "fontes",
+}
 
 sys.path.insert(0, str(RAIZ / "scripts"))
 from teste_perguntas_dominio import CASOS_TESTE  # noqa: E402
@@ -53,6 +56,11 @@ def carregar_casos(caminho: Path = ARQUIVO_CASOS) -> list[dict]:
         referencia = dados.get("reference")
         if not isinstance(referencia, str) or not referencia.strip():
             raise ValueError(f"{local}: reference vazio (use {REFERENCIA_PENDENTE})")
+        contexto = dados.get("contexto")
+        if contexto is not None and not (isinstance(contexto, str) and contexto.strip()):
+            raise ValueError(f"{local}: contexto deve ser um texto não vazio (ou omita)")
+        if contexto is not None and referencia == REFERENCIA_PENDENTE:
+            raise ValueError(f"{local}: contexto sem gabarito (reference pendente)")
         fonte = dados.get("fonte_esperada")
         if fonte is not None and fonte not in FONTES_VALIDAS:
             raise ValueError(f"{local}: fonte_esperada {fonte!r} fora de {sorted(FONTES_VALIDAS)}")
@@ -76,6 +84,10 @@ def carregar_casos(caminho: Path = ARQUIVO_CASOS) -> list[dict]:
             "user_input": caso_bateria["pergunta"],
             "reference": referencia,
             "tem_referencia": referencia != REFERENCIA_PENDENTE,
+            # Informação além do que a pergunta pede. Não entra nas métricas:
+            # citar melhora a resposta, mas não citar não é erro (reunião de
+            # validação com o RAN, decisão 5).
+            "contexto": contexto,
             "fonte_esperada": fonte,
             "rota_esperada": rota,  # None = indiferente (não checar a decisão)
             "falha_conhecida": falha,

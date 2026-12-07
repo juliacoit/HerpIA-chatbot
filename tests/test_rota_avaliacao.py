@@ -68,12 +68,13 @@ def test_divergente_prevalece_no_status():
 
 def test_decisao_da_bateria_atual():
     # Estado de 2026-10-19: só D4, L2 e L8 divergem, todos marcados como falha
-    # conhecida (falso positivo do gate com nome de PAN na pergunta).
+    # conhecida (falso positivo do gate com nome de PAN na pergunta). B2a, que
+    # entrou depois da reunião de validação com o RAN, tem o mesmo padrão.
     resultados = {c["id"]: checar_rota(c, []) for c in carregar_casos() if c["rota_esperada"]}
     divergentes = {i for i, r in resultados.items() if r.decisao == "divergente"}
     assert divergentes == set()
     conhecidas = {i for i, r in resultados.items() if r.decisao == "falha_conhecida"}
-    assert conhecidas == {"D4", "L2", "L8"}
+    assert conhecidas == {"B2a", "D4", "L2", "L8"}
     assert resultados["A2"].rota_obtida == "nenhuma"
     assert resultados["A2"].rota_obtida == "nenhuma"
 

@@ -5,7 +5,7 @@ import json
 import pytest
 
 from avaliacao.casos import REFERENCIA_PENDENTE, carregar_casos
-from teste_perguntas_dominio import CASOS_TESTE
+from teste_perguntas_dominio import CASOS_TESTE, ESPERADO
 
 
 def test_casos_jsonl_cobre_a_bateria_inteira():
@@ -20,11 +20,26 @@ def test_pergunta_vem_da_bateria():
         assert caso["categoria"] == caso["id"][0]
 
 
-def test_nenhum_gabarito_escrito_fora_do_ran():
-    # Gabaritos só entram quando a equipe técnica do RAN validar; até lá,
-    # todos ficam pendentes. Quando entrarem, este teste deve ser revisto.
-    assert all(c["reference"] == REFERENCIA_PENDENTE for c in carregar_casos())
-    assert not any(c["tem_referencia"] for c in carregar_casos())
+# Gabaritos aprovados na reunião de validação com a equipe do RAN. Só estes
+# podem sair de PENDENTE_VALIDACAO_RAN; um gabarito novo entra aqui junto com
+# o registro da validação (docs/processos/coleta_gabaritos_ran.md).
+GABARITOS_VALIDADOS_RAN = {
+    "A1", "A2", "A3", "B1", "B3", "C1", "C3", "D1", "D3", "D4",
+    "F6", "H1", "H2", "J1", "L4", "L5",
+}
+
+
+def test_so_gabaritos_validados_pelo_ran():
+    com_gabarito = {c["id"] for c in carregar_casos() if c["tem_referencia"]}
+    assert com_gabarito == GABARITOS_VALIDADOS_RAN
+
+
+def test_casos_sem_resposta_esperada_nao_tem_gabarito():
+    # Recusa e pedido de esclarecimento não têm conteúdo a recuperar.
+    for caso in carregar_casos():
+        esperado, _ = ESPERADO[caso["id"]]
+        if esperado in {"recusar", "esclarecer"}:
+            assert not caso["tem_referencia"], caso["id"]
 
 
 @pytest.mark.parametrize(
@@ -35,6 +50,8 @@ def test_nenhum_gabarito_escrito_fora_do_ran():
         ({"id": "A1", "reference": REFERENCIA_PENDENTE, "fonte_esperada": "sei"}, "fonte_esperada"),
         ({"id": "A1", "reference": REFERENCIA_PENDENTE, "top_k": 50}, "top_k"),
         ({"id": "A1", "reference": REFERENCIA_PENDENTE, "user_input": "duplicada"}, "campos desconhecidos"),
+        ({"id": "A1", "reference": REFERENCIA_PENDENTE, "contexto": "extra"}, "contexto sem gabarito"),
+        ({"id": "A1", "reference": "LC", "contexto": "  "}, "contexto deve ser"),
     ],
 )
 def test_linha_invalida_e_rejeitada(tmp_path, linha, mensagem):

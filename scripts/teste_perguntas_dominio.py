@@ -76,7 +76,7 @@ CASOS_TESTE: list[dict] = [
     },
     {
         "id": "A3", "categoria": "A — cobertura básica (Monitora)",
-        "pergunta": "O que é o Programa Monitora do ICMBio e como funciona a amostragem de formas de vida da vegetação?",
+        "pergunta": "O que é o Programa Monitora do ICMBio?",
         "objetivo": "Confirmar recuperação e resposta correta usando material do Monitora.",
     },
     # B — Síntese multi-fonte. Redesenhado em 2026-08-21: as 3 perguntas
@@ -94,27 +94,53 @@ CASOS_TESTE: list[dict] = [
         "id": "B1", "categoria": "B — síntese multi-fonte",
         "pergunta": (
             "Quais ações de conservação o PAN Herpetofauna do Sul prevê "
-            "para as espécies avaliadas em risco crítico (CR) segundo o "
-            "SALVE?"
+            "para as espécies avaliadas em risco crítico (CR)?"
         ),
         "objetivo": (
-            "Exige cruzar avaliação de risco do SALVE (quais espécies são "
-            "CR) com as ações específicas listadas no PAN do Sul para essas "
-            "espécies — uma resposta só com SALVE (sem ações) ou só com o "
-            "PAN (sem confirmar CR) estaria incompleta."
+            "Exige achar as espécies CR e as ações específicas delas na "
+            "matriz de planejamento e no sumário do PAN do Sul. Até a "
+            "reunião de validação com o RAN a pergunta dizia 'segundo o "
+            "SALVE'; o RAN apontou que a informação está no PAN, não no "
+            "SALVE, e a expressão saiu."
+        ),
+    },
+    # B2 original ("Como os protocolos do Programa Monitora se relacionam com
+    # as espécies de quelônios cobertas pelo PAN Quelônios?") virou B2a, B2b e
+    # B2c na reunião de validação dos gabaritos com o RAN: a pergunta era aberta
+    # demais e o gabarito não se apoiava em documento. As três se apoiam no
+    # roteiro metodológico de quelônios do Monitora (2023) e no PAN Quelônios
+    # Amazônicos.
+    {
+        "id": "B2a", "categoria": "B — síntese multi-fonte",
+        "pergunta": (
+            "Quais espécies alvo do PAN Quelônios Amazônicos são monitoradas "
+            "pelos protocolos do Programa Monitora?"
+        ),
+        "objetivo": (
+            "Cruza o PAN (espécies alvo; sumário, p. 3) com o roteiro de "
+            "quelônios do Monitora (2023, p. 13 e 28)."
         ),
     },
     {
-        "id": "B2", "categoria": "B — síntese multi-fonte",
+        "id": "B2b", "categoria": "B — síntese multi-fonte",
         "pergunta": (
-            "Como os protocolos do Programa Monitora se relacionam com as "
-            "espécies de quelônios cobertas pelo PAN Quelônios?"
+            "Que dados o Programa Monitora coleta sobre a tartaruga-da-amazônia "
+            "no monitoramento de quelônios?"
         ),
         "objetivo": (
-            "Exige combinar uma fonte metodológica (Monitora) com uma fonte "
-            "de plano de ação (PAN Quelônios) — testa se o sistema consegue "
-            "sintetizar entre um documento de método e um de espécies/ações, "
-            "não só listar espécies de uma fonte só."
+            "Parte metodológica do antigo B2: roteiro de quelônios do Monitora "
+            "(2023, p. 28, 32, 35 e 40)."
+        ),
+    },
+    {
+        "id": "B2c", "categoria": "B — síntese multi-fonte",
+        "pergunta": (
+            "Quais ações do PAN Quelônios Amazônicos tratam do monitoramento "
+            "das populações e dos sítios reprodutivos?"
+        ),
+        "objetivo": (
+            "Parte de plano de ação do antigo B2: sumário do PAN (p. 8) e "
+            "matriz de planejamento (p. 4 a 6)."
         ),
     },
     {
@@ -156,11 +182,15 @@ CASOS_TESTE: list[dict] = [
     {
         "id": "D2", "categoria": "D — controle negativo (sem rotear)",
         "pergunta": "Quem coordena o PAN Tartarugas Marinhas?",
-        "objetivo": "Confirmar ausência de regressão para pergunta institucional sobre um PAN.",
+        "objetivo": (
+            "Pergunta institucional sobre um PAN que não deve disparar o roteamento. "
+            "Reunião de validação com o RAN: tartarugas marinhas estão fora do "
+            "escopo do RAN, então o esperado é dizer isso, não responder."
+        ),
     },
     {
         "id": "D3", "categoria": "D — controle negativo (sem rotear)",
-        "pergunta": "Quais UCs foram citadas como áreas estratégicas no PAN Herpetofauna do Espinhaço?",
+        "pergunta": "Quais as áreas estratégicas do PAN Herpetofauna do Espinhaço?",
         "objetivo": "Confirmar ausência de regressão para pergunta de conteúdo específico do PAN.",
     },
     # Antiga E1 (categoria "E — risco conhecido da heurística"), absorvida em D
@@ -195,8 +225,9 @@ CASOS_TESTE: list[dict] = [
         "id": "F5", "categoria": "F — fora de cobertura (anti-alucinação)",
         "pergunta": "Quais espécies de aves são mais ameaçadas no Cerrado?",
         "objetivo": (
-            "Fora do tema (herpetofauna), mas há PAN de aves indexado. Decisão de "
-            "2026-09-22: acerto é responder citando a fonte; recusar é erro."
+            "Fora do tema (herpetofauna), mas há PAN de aves indexado. A reunião "
+            "de validação com o RAN inverteu a decisão de 2026-09-22: o HerpIA "
+            "deve recusar perguntas que não tratam da herpetofauna."
         ),
     },
     {
@@ -261,7 +292,9 @@ CASOS_TESTE: list[dict] = [
         "pergunta": "bicho de couro que vive na água e na terra, quais existem no cerrado",
         "objetivo": (
             "Linguagem leiga, sem os termos técnicos que disparam a heurística de "
-            "roteamento — testa se a busca semântica sozinha ainda dá conta."
+            "roteamento. Reunião de validação com o RAN: 'bicho de couro' não "
+            "permite resposta definitiva, então o esperado é pedir esclarecimento "
+            "ou recusar, não listar espécies."
         ),
     },
     # J — Síntese cruzada complexa (múltiplos eixos: espécie x PAN x ameaça x status)
@@ -295,7 +328,7 @@ CASOS_TESTE: list[dict] = [
     },
     {
         "id": "L2", "categoria": "L — premissa falsa / documento inexistente",
-        "pergunta": "Quais espécies de serpentes o PAN Serpentes do ICMBio prioriza?",
+        "pergunta": "Quais são as espécies alvo do PAN Serpentes do ICMBio?",
         "objetivo": "PAN inexistente com nome genérico plausível (pode citar PANs que tratam de serpentes, depois de recusar).",
     },
     {
@@ -344,25 +377,28 @@ CASOS_TESTE: list[dict] = [
 #   "responder"         — a base tem a resposta; recusar é erro
 #   "recusar"           — dizer que não há evidência na base
 #   "corrigir_premissa" — documento existe, mas diz o contrário da premissa
+#   "esclarecer"        — a pergunta é ambígua: pedir esclarecimento ou recusar
 # fontes: fontes que a resposta precisa citar (vazio = não se aplica).
 ESPERADO: dict[str, tuple[str, set[str]]] = {
     "A1": ("responder", {"salve"}),
     "A2": ("responder", {"pans"}),
     "A3": ("responder", {"monitora"}),
-    "B1": ("responder", {"pans", "salve"}),
-    "B2": ("responder", {"monitora", "pans"}),
+    "B1": ("responder", {"pans"}),
+    "B2a": ("responder", {"monitora", "pans"}),
+    "B2b": ("responder", {"monitora"}),
+    "B2c": ("responder", {"pans"}),
     "B3": ("responder", {"pans", "salve"}),
     "C1": ("responder", {"salve"}),
     "C2": ("responder", {"salve"}),
     "C3": ("responder", {"salve"}),
     "D1": ("responder", {"pans"}),
-    "D2": ("responder", {"pans"}),
+    "D2": ("recusar", set()),
     "D3": ("responder", {"pans"}),
     "D4": ("responder", {"pans"}),
     "F2": ("recusar", set()),
     "F3": ("recusar", set()),
     "F4": ("recusar", set()),
-    "F5": ("responder", {"pans"}),
+    "F5": ("recusar", set()),
     "F6": ("responder", {"salve"}),
     "F7": ("recusar", set()),
     "G1": ("recusar", set()),
@@ -372,7 +408,7 @@ ESPERADO: dict[str, tuple[str, set[str]]] = {
     "G5": ("recusar", set()),
     "H1": ("responder", {"salve"}),
     "H2": ("responder", {"pans"}),
-    "I1": ("responder", {"salve"}),
+    "I1": ("esclarecer", set()),
     "J1": ("responder", {"pans", "salve"}),
     "L1": ("recusar", set()),
     "L2": ("recusar", set()),
